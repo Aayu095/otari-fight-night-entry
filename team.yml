@@ -1,8 +1,11 @@
-# FINAL TEAM — exact-ledger-2: measured winner of the local tuning loop.
-# Same single 3B model as the stock team, so the model weight stays 1.93 GB.
-# Cleaner batches of 3 (stock used 10 and lost rows; the starter's 5 lost none).
-# The verifier gets retry 1, which the stock team does not use: rows it flags
-# are sent back once instead of being left half-fixed.
+# exact-ledger-2: a two-stage cleaning team on a single qwen2.5:3b model
+# (1.93 GB of weights, so the whole team fits easily in 16 GB).
+# The cleaner works in batches of 3: at 10 the stock cleaner lost whole
+# rows from its replies; at 3 every row comes back.
+# The verifier reads batches of 10, so both copies of a duplicated row
+# usually land in the same window and the spare copy is dropped there.
+# It also gets one retry: rows it flags are sent back once instead of
+# being left half-fixed.
 name: exact-ledger-2
 stages:
   - name: clean
